@@ -16,7 +16,7 @@ var hi=clean(c._sh)||clean(c._se)||'विद्यालय',en=clean(c._se)||c
 var cfg={};['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId'].forEach(function(k){if(c[k])cfg[k]=String(c[k])});
 fetch('app.html',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
 t=t.split('@@SCHOOL_HI@@').join(hi).split('@@SCHOOL_EN@@').join(en);
-t=t.replace('<head>','<head><script>window.BVM_MOBILE_CONFIG='+JSON.stringify(cfg).replace(/</g,'\\u003c')+';window.BVM_MOBILE=true;<\/script>');
+t=t.replace('<head>','<head><script>window.BVM_MOBILE_CONFIG=window.BVM_CLOUD_CONFIG='+JSON.stringify(cfg).replace(/</g,'\\u003c')+';window.BVM_MOBILE=true;<\/script>');
 document.open();document.write(t);document.close();
 }).catch(function(){msg.textContent='Mobile Fees नहीं खुला — Internet जाँचें और दोबारा खोलें।'});
 })();</script></body></html>

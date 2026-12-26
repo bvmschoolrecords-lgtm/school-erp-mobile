@@ -1,0 +1,22 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>शिक्षक हाज़िरी — School ERP</title></head><body style="font-family:sans-serif;background:#f6f2fb">
+<p id="m" style="margin:40px 16px;text-align:center;font-weight:700;color:#4a148c">शिक्षक हाज़िरी खुल रहा है…</p>
+<script>/* School ERP — शिक्षक हाज़िरी: स्कूल का Firebase व नाम (ERP से मिले link से), इसी फ़ोन में याद रहता है */
+(function(){var K='bvm_mobile_cfg',c=null;
+function clean(v){return String(v||'').replace(/[<>"'`\\]|\$\{/g,'').replace(/\s+/g,' ').trim().slice(0,120)}
+try{var m=/[#&]cfg=([A-Za-z0-9_\-]+)/.exec(location.hash||'');
+if(m){var b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
+c=JSON.parse(decodeURIComponent(Array.prototype.map.call(atob(b),function(x){return '%'+('00'+x.charCodeAt(0).toString(16)).slice(-2)}).join('')));
+if(c&&c.projectId&&c.apiKey)localStorage.setItem(K,JSON.stringify(c));else c=null;
+try{history.replaceState(null,'',location.pathname);}catch(e){}}
+if(!c)c=JSON.parse(localStorage.getItem(K)||'null');}catch(e){c=null}
+var msg=document.getElementById('m');
+if(!c||!c.projectId||!c.apiKey){msg.textContent='यह पेज स्कूल के ERP से मिले link से खोलें (ERP → सेटिंग्स → Cloud (Firebase) → 👩‍🏫 शिक्षक हाज़िरी)।';return}
+var hi=clean(c._sh)||clean(c._se)||'विद्यालय',en=clean(c._se)||clean(c._sh)||'SCHOOL';
+var cfg={};['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId'].forEach(function(k){if(c[k])cfg[k]=String(c[k])});
+fetch('teacher_app.html',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+t=t.split('@@SCHOOL_HI@@').join(hi).split('@@SCHOOL_EN@@').join(en);
+t=t.replace('<head>','<head><script>window.BVM_MOBILE_CONFIG=window.BVM_CLOUD_CONFIG='+JSON.stringify(cfg).replace(/</g,'\\u003c')+';window.BVM_MOBILE=true;<\/script>');
+document.open();document.write(t);document.close();
+}).catch(function(){msg.textContent='शिक्षक हाज़िरी नहीं खुला — Internet जाँचें और दोबारा खोलें।'});
+})();</script></body></html>

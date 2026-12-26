@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#6d28d9">
+<title>शिक्षक हाज़िरी — School ERP</title>
+<style>
+*{box-sizing:border-box}
+:root{--pu:#6d28d9;--pu2:#5b21b6;--pul:#f3edff;--or:#ea580c;--or2:#c2410c;--orl:#fff1e6;--tx:#1e1537;--mu:#6b6480;--bd:#ddd3f2}
+body{margin:0;background:linear-gradient(180deg,#efe7ff 0,#fff4ea 100%);background-attachment:fixed;font-family:"Segoe UI","Nirmala UI","Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",Arial,"Noto Sans Devanagari",sans-serif;color:var(--tx);-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:auto;padding:12px}
+.head,.card{background:#fff;border-radius:18px;padding:15px;box-shadow:0 4px 16px #6d28d91f;border:1px solid var(--bd);margin-bottom:12px}
+.head{background:linear-gradient(135deg,var(--pu),#8b5cf6 60%,var(--or));color:#fff;border:0;text-align:center}
+.head h2{margin:0 0 4px;font-size:19px;letter-spacing:-.2px;text-align:center}
+.head .muted{color:#ffffffe6;text-align:center}
+.sch{text-align:center;font-weight:800;font-size:14px;color:var(--pu);background:var(--pul);border:1px solid var(--bd);border-radius:12px;padding:8px 6px;margin:-2px 0 12px;border-bottom:3px solid var(--or)}
+.muted{color:var(--mu);font-size:13px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:var(--pu2)}
+.field input,.field select,.ro{width:100%;padding:12px;border:1.5px solid var(--bd);border-radius:12px;font-size:16px;background:#fff;color:var(--tx)}
+.field input:focus,.field select:focus{outline:0;border-color:var(--pu);box-shadow:0 0 0 3px #6d28d933}
+.ro{background:var(--pul);font-weight:800;color:var(--pu2)}
+.btn{border:0;border-radius:12px;padding:12px 14px;font-size:15px;font-weight:700;cursor:pointer;min-height:46px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--pu);color:#fff}
+.green{background:var(--pu);color:#fff}
+.danger{background:var(--or);color:#fff}
+.light{background:var(--pul);color:var(--pu2);border:1px solid var(--bd)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions .btn{flex:1;min-width:110px}
+.actions .primary{background:linear-gradient(135deg,var(--or),var(--or2));font-size:16px}
+.stat{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px}
+.stat div{background:var(--pul);border-radius:12px;padding:9px 4px;text-align:center;font-size:12px;color:var(--pu2);border:1px solid var(--bd)}
+.stat div:nth-child(3){background:var(--orl);color:var(--or2);border-color:#fed7aa}
+.stat b{display:block;font-size:19px;margin-top:3px}
+.list{margin-top:10px}
+.lhead,.row{display:grid;grid-template-columns:30px 1fr 150px;align-items:center;gap:8px}
+.lhead{font-size:12px;font-weight:800;color:#fff;background:var(--pu);border-radius:10px;padding:8px 6px}
+.lhead span:last-child{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:5px}
+.row{padding:10px 6px;border-bottom:1px solid #eee8f8}.row:nth-child(even){background:#faf7ff}
+.name b{display:block;font-size:15px;overflow-wrap:anywhere}.name small{color:var(--mu);overflow-wrap:anywhere}
+.status{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.status button{height:44px;border:2px solid var(--bd);background:#fff;border-radius:11px;font-weight:800;font-size:16px;cursor:pointer;color:var(--mu)}
+.status button[data-v="P"]{color:var(--pu);border-color:#c4b0ee}
+.status button[data-v="A"]{color:var(--or);border-color:#fdba74}
+.status button[data-v="H"]{color:var(--or2);border-color:#fcd9b0;background:var(--orl)}
+.status .p{background:var(--pu)!important;border-color:var(--pu2)!important;color:#fff!important}
+.status .a{background:var(--or)!important;border-color:var(--or2)!important;color:#fff!important}
+.status .h{background:linear-gradient(135deg,var(--pu),var(--or))!important;border-color:var(--pu2)!important;color:#fff!important}
+.status button:disabled{opacity:.35;cursor:not-allowed}
+.holiday{padding:13px;border:2px solid var(--or);background:var(--orl);color:var(--or2);border-radius:12px;text-align:center;font-weight:700;margin-top:12px}
+.msg{padding:10px;border-radius:10px;background:var(--pul);color:var(--pu2);font-size:13px;margin-top:10px}.hidden{display:none!important}
+.secure{padding:10px 12px;border-radius:12px;background:#ffffff26;color:#fff;font-size:13px;margin-top:10px;font-weight:700;text-align:center}
+.err{padding:10px 12px;border-radius:10px;background:#fef2f2;color:#991b1b;font-size:13px;margin-top:10px}.warn{padding:10px 12px;border-radius:10px;background:var(--orl);color:var(--or2);font-size:13px;margin-top:10px}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}.top .btns{display:flex;gap:6px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:92vw;background:var(--tx);color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;z-index:9;display:none;box-shadow:0 6px 20px #0004}#toast.bad{background:#b91c1c}#toast.ok{background:var(--pu)}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.lhead,.row{grid-template-columns:26px 1fr 138px}.status button{height:44px}.stat{grid-template-columns:repeat(3,1fr)}}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.cal-head,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.cal-head{font-size:12px;font-weight:700;color:var(--pu2);margin-bottom:4px}
+.cday{border:1px solid #ddd6fe;border-radius:10px;padding:10px 0;font-weight:800;background:#fff;cursor:pointer;font-size:15px;font-family:inherit}
+.cday.full{background:#dcfce7;border-color:#16a34a;color:#166534}
+.cday.part{background:#fef9c3;border-color:#eab308;color:#854d0e}
+.cday.none{background:#ffedd5;border-color:#f97316;color:#9a3412}
+.cday.hol{background:#e5e7eb;color:#6b7280;border-color:#d1d5db}
+.cday.future{background:#fff;color:#94a3b8}
+.cday.sel{outline:3px solid var(--pu2);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;margin:10px 0}
+.lg{padding:3px 9px;border-radius:8px}
+.lg.full{background:#dcfce7}.lg.part{background:#fef9c3}.lg.none{background:#ffedd5}.lg.hol{background:#e5e7eb}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.exrow{padding:10px 6px;border-bottom:1px solid #eee8f8}.exrow:nth-child(even){background:#faf7ff}
+.exgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.exgrid label{display:block;font-size:12px;font-weight:700;color:var(--pu2);margin-bottom:3px}
+.exgrid input,.exgrid select{width:100%;padding:10px;border:1.5px solid var(--bd);border-radius:10px;font-size:15px;background:#fff;color:var(--tx)}
+.exgrid input.dirty,.exgrid select.dirty{border-color:var(--or);background:var(--orl)}
+.tabs .btn{padding:12px 4px;font-size:15px}
+.ovl{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.ovl .box{background:#fff;border-radius:18px;max-width:420px;width:100%;padding:22px 18px;text-align:center;border-top:6px solid var(--or);box-shadow:0 10px 40px #0006}
+.prog{background:#f5f3ff;border-radius:10px;padding:10px;font-size:13px;line-height:1.6}
+html{scrollbar-gutter:stable;overflow-y:scroll}
+button,input,select,textarea{font-family:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h2>🏫 @@SCHOOL_EN@@</h2>
+    <div class="muted">📱 Student Attendance — Teacher Panel</div>
+    <div class="secure">🔐 Secure Teacher Login • केवल Student Attendance</div>
+  </div>
+  <div id="app"></div>
+</div>
+<div id="toast" role="status"></div>
+<script type="module">
+/*
+  Student Attendance — TEACHER PANEL (Student Attendance only)
+  Firebase: Authentication (Email/Password) + Firestore
+    teacherProfiles/{emailKey}   -> written by Admin (Sync Teacher Data), read-only here
+    teacherAttendance/{uid}_{session}_{class}_{month} -> written by this teacher
+    teacherAadhar/{uid}_{session}_{class}_aadhar -> Aadhar numbers, written by this teacher
+  firestore.rules (supplied with this project) must be published.
+*/
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence, reauthenticateWithCredential, EmailAuthProvider }
+  from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, getDocs, setDoc, serverTimestamp, collection, query, where, limit, onSnapshot }
+  from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+// NOTE: keep this identical to the Admin file's FIREBASE_CONFIG (Firebase Console -> Project settings -> Your apps).
+const firebaseConfig = (function(){try{var c=window.parent.BVM_CLOUD_CONFIG;return c?JSON.parse(JSON.stringify(c)):null}catch(e){return null}})();   // BVM ERP: ONE new Firebase project (Settings → Cloud)
+if (!firebaseConfig) { const n = document.createElement('div'); n.id = 'bvmCloudNotSet';
+  n.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:#f6f3fb;color:#3b0f8c;font:700 18px/1.6 "Nirmala UI",Arial,sans-serif';
+  n.textContent = '☁ नया Cloud (Firebase) अभी सेट नहीं है — ERP में: सेटिंग्स → ☁ Cloud (Firebase)'; document.body.appendChild(n); throw new Error('cloud not set'); }
+
+// named app: Teacher login/logout never shares (or signs out) the Admin page's default Firebase auth session
+const app = initializeApp(firebaseConfig, "bvmTeacherPanel");
+const auth = getAuth(app);
+const db = getFirestore(app);
+try { await setPersistence(auth, browserLocalPersistence); } catch (e) { console.warn("persistence:", e); }
+
+/* ---------- state ---------- */
+let profile = null, cls = "", students = [], holidays = {}, schoolSession = "2026-27";
+let attendance = {};            // "CLASS|STUDENT_ID|YYYY-MM-DD" -> P/A/H  (loaded + unsaved)
+let pending = {};               // unsaved changes only
+let selectedDate = "", busy = false, loading = false, loginError = "", profileUnsub = null;
+let showPw = false;             // login form: Password दिखाएँ checkbox state
+let tab = "att";                // खुला हुआ बटन: att = Attendance, bday = Birthday, adh = Adhar, blood = Blood Group
+let aadhar = {};                // studentId -> 12 अंक का Aadhar No. (saved + unsaved)
+let aadharPending = {};         // सिर्फ़ unsaved बदलाव
+let notices = [];               // Admin का Message (login के बाद एक बार दिखता है)
+let bloodGroup = {}, bloodPending = {};   // Blood Group: studentId -> A+/B-/... (saved + unsaved), सिर्फ़ unsaved बदलाव
+let extra = {}, extraPending = {};        // Extra Details: studentId -> {height, weight, distance, parentEdu}
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const key = (c, id, d) => `${c}|${id}|${d}`;
+const isDirty = () => Object.keys(pending).length > 0;
+
+function errMsg(e){
+  const m = {
+    "auth/invalid-credential":"Mobile नंबर या Password गलत है।","auth/wrong-password":"Password गलत है।","auth/user-not-found":"इस Email का account नहीं मिला।",
+    "auth/invalid-email":"Email सही format में नहीं है।","auth/too-many-requests":"बहुत ज़्यादा प्रयास हुए। थोड़ी देर बाद फिर कोशिश करें।",
+    "auth/network-request-failed":"Internet नहीं है या Firebase तक पहुँच नहीं हो रही।","auth/user-disabled":"यह Firebase account बंद है।",
+    "permission-denied":"अनुमति नहीं मिली (Firestore Rules या Teacher profile जाँचें)।","unavailable":"Firebase offline है। Internet जाँचकर फिर कोशिश करें।",
+    "deadline-exceeded":"Firebase ने समय पर जवाब नहीं दिया।","unauthenticated":"पहले login करें।"
+  };
+  return m[e?.code] || (e?.message ? e.message : "अज्ञात त्रुटि");
+}
+let toastT = null;
+function toast(msg, kind = ""){
+  const t = $("toast"); t.textContent = msg; t.className = kind; t.style.display = "block";
+  clearTimeout(toastT); toastT = setTimeout(() => { t.style.display = "none"; }, 4500);
+}
+
+/* ---------- dates ---------- */
+const pad = n => String(n).padStart(2, "0");
+function today(){ const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+function sessionRange(s){ const y = Number(String(s).slice(0,4)) || 2026; return { start:`${y}-04-01`, end:`${y+1}-03-31` }; }
+function inSession(d, s){ const r = sessionRange(s); return d >= r.start && d <= r.end; }
+function sessionMonths(s){ const y = Number(String(s).slice(0,4)) || 2026; return Array.from({length:12}, (_, i) => { const dt = new Date(y, 3+i, 1); return `${dt.getFullYear()}-${pad(dt.getMonth()+1)}`; }); }
+function defaultDateFor(s){ const t = today(); if (inSession(t, s)) return t; return sessionRange(s).start; }
+function isSunday(d){ const m = String(d||"").match(/^(\d{4})-(\d{2})-(\d{2})$/); return !!m && new Date(+m[1], +m[2]-1, +m[3]).getDay() === 0; }
+function formatDMY(iso){ const m = String(iso||"").match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? `${m[3]}/${m[2]}/${m[1]}` : ""; }
+function nonWorkingReason(d){ if (holidays[d]) return "🏖️ Holiday: " + holidays[d]; if (isSunday(d)) return "📅 रविवार (Sunday)"; return ""; }
+function futureReason(d){ return d > today() ? "🔒 भविष्य की तारीख़ — attendance सिर्फ़ आज या बीते दिनों की लग सकती है" : ""; }
+function blockReason(d){ return nonWorkingReason(d) || futureReason(d); }
+
+/* ---------- calendar & progress ---------- */
+let calMonth = "";
+function monthDays(m){ const y = +m.slice(0,4), mo = +m.slice(5,7), n = new Date(y, mo, 0).getDate(); return Array.from({length:n}, (_, i) => `${m}-${pad(i+1)}`); }
+function monthLabel(m){ const y = +m.slice(0,4), mo = +m.slice(5,7); return new Date(y, mo-1, 1).toLocaleDateString("hi-IN", { month:"long", year:"numeric" }); }
+// "hol" = छुट्टी/रविवार, "full" = सभी students की लगी, "part" = कुछ लगी, "none" = बाकी (बीता/आज का दिन), "future" = आने वाला
+function dayState(d){
+  if (nonWorkingReason(d)) return "hol";
+  const n = students.length;
+  if (!n) return "future";
+  const marked = students.filter(s => attendance[key(cls, s.id, d)]).length;
+  if (marked === n) return "full";
+  if (d > today()) return "future";
+  return marked > 0 ? "part" : "none";
+}
+function countStates(dates){ const o = { hol:0, full:0, part:0, none:0, future:0 }; dates.forEach(d => o[dayState(d)]++); return o; }
+function sessionDays(){ return sessionMonths(schoolSession).flatMap(monthDays).filter(d => inSession(d, schoolSession)); }
+function calendarHTML(){
+  const months = sessionMonths(schoolSession);
+  let cm = (calMonth && months.includes(calMonth)) ? calMonth : (selectedDate || today()).slice(0,7);
+  if (!months.includes(cm)) cm = months[0];
+  calMonth = cm;
+  const idx = months.indexOf(cm), ds = monthDays(cm);
+  const first = new Date(+cm.slice(0,4), +cm.slice(5,7)-1, 1).getDay();
+  const cells = Array.from({length:first}, () => "<div></div>").concat(ds.map(d => {
+    const st = dayState(d), sel = d === selectedDate ? " sel" : "";
+    return `<button class="cday ${st}${sel}" data-act="pickDay" data-d="${d}" title="${esc(nonWorkingReason(d) || formatDMY(d))}">${+d.slice(8)}</button>`;
+  }));
+  const ms = countStates(ds), ss = countStates(sessionDays());
+  const wd = ms.full + ms.part + ms.none + ms.future;
+  return `<div class="cal-nav">
+      <button class="btn light" data-act="calNav" data-dir="-1" ${idx > 0 ? "" : "disabled"}>◀</button>
+      <b>${esc(monthLabel(cm))}</b>
+      <button class="btn light" data-act="calNav" data-dir="1" ${idx < months.length-1 ? "" : "disabled"}>▶</button></div>
+    <div class="cal-head">${["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"].map(x => `<div>${x}</div>`).join("")}</div>
+    <div class="cal-grid">${cells.join("")}</div>
+    <div class="legend"><span class="lg full">पूरी लगी</span><span class="lg part">अधूरी</span><span class="lg none">बाकी</span><span class="lg hol">छुट्टी / रविवार</span></div>
+    <div class="prog">
+      <div>इस महीने: कार्य दिवस <b>${wd}</b> • पूरी लगी <b>${ms.full}</b> • अधूरी <b>${ms.part}</b> • बाकी <b>${ms.none + ms.part}</b></div>
+      <div>पूरे सत्र में बाकी attendance: <b>${ss.none + ss.part}</b> दिन (पूरी लगी: ${ss.full} दिन)</div>
+    </div>`;
+}
+
+/* ---------- profile ---------- */
+function profileKey(email){ return encodeURIComponent(String(email||"").trim().toLowerCase()).replace(/%/g,"_").replace(/\./g,"_"); }
+async function getProfileSnap(u){
+  const email = String(u.email||"").trim().toLowerCase();
+  // exact document first. A permission-denied here is a Firestore Rules problem and must be reported, not hidden.
+  const s = await getDoc(doc(db,"teacherProfiles",profileKey(email)));
+  if (s.exists()) return s;
+  // document missing -> email query (teachers may not list; rules denial there simply means "not found")
+  try {
+    const qs = await getDocs(query(collection(db,"teacherProfiles"), where("email","==",email), limit(1)));
+    return qs.empty ? null : qs.docs[0];
+  } catch (e) { if (e?.code === "permission-denied") return null; throw e; }
+}
+function readPayload(snap){
+  const raw = snap.data() || {}; let p = raw.payload;
+  if (typeof p === "string") { try { p = JSON.parse(p); } catch (_) { p = null; } }
+  return { raw, p };
+}
+function cleanStudents(list){
+  const seen = new Set(), out = [];
+  (Array.isArray(list) ? list : []).forEach(s => {
+    const id = String(s?.id ?? "").trim(); if (!id || seen.has(id)) return; seen.add(id);
+    out.push({ id, name:String(s?.name ?? ""), roll:String(s?.roll ?? ""), admissionNo:String(s?.admissionNo ?? ""), mmdd:String(s?.mmdd ?? ""), fam:String(s?.fam ?? "") });
+  });
+  return out;
+}
+function applyProfile(p, resetView){
+  profile = p;
+  const sess = /^\d{4}-\d{2}$/.test(String(p.session||"")) ? String(p.session) : "2026-27";
+  const sessionChanged = sess !== schoolSession;
+  schoolSession = sess;
+  holidays = (p.holidays && typeof p.holidays === "object") ? p.holidays : {};
+  const assigned = Array.isArray(p.classes) ? p.classes.map(String) : [];
+  const prevCls = cls;
+  cls = assigned.includes(cls) ? cls : (assigned[0] || "");
+  students = cleanStudents(p.studentsByClass?.[cls]);
+  if (resetView || sessionChanged || !selectedDate || !inSession(selectedDate, schoolSession)) selectedDate = defaultDateFor(schoolSession);
+  return { sessionChanged, classChanged: cls !== prevCls };
+}
+function checkProfile(snap, u){
+  if (!snap || !snap.exists()) throw new Error("Teacher profile नहीं मिला। Admin से 'Synchronise Teacher Data' करवाएँ।");
+  const { raw, p } = readPayload(snap);
+  if (!p) throw new Error("Teacher profile पढ़ी नहीं जा सकी। Admin से दोबारा Sync करवाएँ।");
+  const pe = String(p.email || raw.email || "").trim().toLowerCase();
+  if (pe !== String(u.email||"").trim().toLowerCase()) throw new Error("Teacher profile का Email आपके login Email से match नहीं करता। Admin से Sync करवाएँ।");
+  if (p.active === false || raw.active === false) throw new Error("यह Teacher account Admin ने बंद किया है।");
+  return p;
+}
+async function loadProfile(resetView = true){
+  const u = auth.currentUser; if (!u) return;
+  let snap;
+  try { snap = await getProfileSnap(u); }
+  catch (e) { throw new Error(e?.code === "permission-denied" ? "Teacher profile पढ़ने की अनुमति नहीं है। Firestore Rules Publish करें और Admin से Sync करवाएँ।" : errMsg(e)); }
+  const p = checkProfile(snap, u);
+  applyProfile(p, resetView);
+  if (!(Array.isArray(p.classes) && p.classes.length)) { attendance = {}; pending = {}; return; }
+  await loadAttendance();
+}
+
+/* ---------- attendance ids (canonical + legacy recovery) ---------- */
+const safeSess = s => String(s||"2026-27").trim().replace(/[^0-9A-Za-z._-]+/g, "_");
+const safeCls = c => String(c||"").replace(/[^A-Za-z0-9_-]/g, "_");
+const attendanceDocId = (uid, s, c, m) => `${uid}_${safeSess(s)}_${safeCls(c)}_${m}`;   // canonical
+
+function normDate(v){
+  const z = String(v||"").trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(z)) return z;
+  const m = z.match(/^(\d{2})[\/.-](\d{2})[\/.-](\d{4})$/); return m ? `${m[3]}-${m[2]}-${m[1]}` : "";
+}
+function addRecord(found, k, v){
+  if (v !== "P" && v !== "A" && v !== "H") return;
+  const parts = String(k||"").split("|").map(x => x.trim());
+  const di = parts.findIndex(x => !!normDate(x)); if (di < 0) return;
+  const d = normDate(parts[di]), rest = parts.filter((_, i) => i !== di);
+  if (rest.length >= 2 && rest.includes(String(cls))) rest.splice(rest.indexOf(String(cls)), 1);
+  else if (rest.length >= 2) return;                         // belongs to another class
+  const sid = String(rest[0]||"").toLowerCase(); if (!sid) return;
+  const st = students.find(x => [x.id, x.roll, x.admissionNo].some(z => String(z||"").trim().toLowerCase() === sid));
+  if (st) found[key(cls, st.id, d)] = v;
+}
+function mergeData(found, data){
+  if (typeof data === "string") { try { data = JSON.parse(data); } catch (_) { return; } }
+  if (!data || typeof data !== "object") return;
+  Object.entries(data).forEach(([k, v]) => {
+    if (v && typeof v === "object") Object.entries(v).forEach(([d, val]) => addRecord(found, `${cls}|${k}|${d}`, val));
+    else addRecord(found, k, v);
+  });
+}
+async function loadAttendance(){
+  const u = auth.currentUser; if (!u || !profile || !cls) return;
+  const found = {}, sess = schoolSession, uid = u.uid, ck = safeCls(cls);
+  const ids = [];
+  sessionMonths(sess).forEach(m => {
+    ids.push(attendanceDocId(uid, sess, cls, m));
+    if (sess === "2026-27") ids.push(`${sess}_${uid}_${ck}_${m}`, `${uid}_${ck}_${m}`);   // older formats: read only
+  });
+  let failed = 0;
+  await Promise.all(ids.map(async id => {
+    try {
+      const s = await getDoc(doc(db, "teacherAttendance", id));
+      if (!s.exists()) return;
+      const x = s.data() || {};
+      if (x.class && String(x.class) !== String(cls)) return;
+      if (String(x.session || "2026-27") !== String(sess)) return;
+      if (x.teacherUid && String(x.teacherUid) !== uid) return;
+      mergeData(found, x.data);
+    } catch (e) { if (e?.code === "unavailable" || e?.code === "deadline-exceeded") failed++; }
+  }));
+  if (failed) toast("⚠️ Saved attendance पूरी load नहीं हो पाई: " + errMsg({code:"unavailable"}), "bad");
+  attendance = { ...found, ...pending };
+  await loadAadhar();
+  await loadBlood();
+  await loadExtra();
+}
+
+/* ---------- Aadhar numbers (teacher भरता है -> Admin के Excel export में पूरा नंबर जाता है) ---------- */
+
+const AK={key:null,open:false,t:null};
+const aDig=v=>String(v==null?'':v).replace(/\D/g,'');
+const aIsEnc=x=>/^E1:/.test(String(x||''));
+const aMask=x=>{x=String(x||'');const l=aIsEnc(x)?x.split(':')[1]:aDig(x).slice(-4);return l?'XXXX XXXX '+l:''};
+const aB64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
+const aUnB64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function aKeyFrom(raw){AK.key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);return AK.key}
+async function aEnc(v){v=aDig(v);if(!v)return '';const k=AK.key||await aKeyLoad(false);if(!k)throw new Error('आधार की चाबी नहीं मिली — Admin एक बार Admin पेज खोलकर login करे।');
+  const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(v));
+  return 'E1:'+v.slice(-4)+':'+aB64(iv)+':'+aB64(ct)}
+async function aDec(x){x=String(x==null?'':x);if(!aIsEnc(x))return aDig(x);const k=AK.key||await aKeyLoad(false);if(!k)return '';
+  try{const p=x.split(':');return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:aUnB64(p[2])},k,aUnB64(p[3])))}catch(e){return ''}}
+async function aEncMap(o){const r={};for(const [k,v] of Object.entries(o||{}))r[k]=v?await aEnc(v):'';return r}
+function aLock(){AK.open=false;clearTimeout(AK.t);try{render()}catch(e){}}
+async function aPwOk(pw){const P=window.parent;
+  if(P&&P!==window&&P.BVM_DATA&&P.BVM_DATA.write){const r=await P.BVM_DATA.write('check_password',{pw});return !!(r&&r.valid)}   // ERP के अंदर: ERP का पासवर्ड
+  return aReauth(pw)}
+function aUnlock(why){return new Promise(res=>{
+  if(AK.open)return res(true);
+  const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:#000a;z-index:999;display:flex;align-items:center;justify-content:center;padding:16px';
+  o.innerHTML='<div style="background:#fff;border-radius:16px;max-width:380px;width:100%;padding:20px;border-top:5px solid #f97316;font-family:inherit">'+
+    '<div style="font-weight:800;font-size:17px;color:#4c1d95">🔓 पूरा आधार नंबर देखें</div><div style="font-size:13px;margin:6px 0 10px;color:#555">'+(why||'अपना login पासवर्ड डालें।')+'</div>'+
+    '<input type="password" autocomplete="current-password" style="width:100%;padding:11px;border:1.5px solid #c4b5fd;border-radius:10px;font-size:16px" placeholder="पासवर्ड">'+
+    '<div class="aMsg" style="color:#b91c1c;font-size:13px;min-height:18px;margin-top:6px"></div>'+
+    '<div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="aOk" style="flex:1;padding:11px;border:0;border-radius:10px;background:#6d28d9;color:#fff;font-weight:700">खोलें</button>'+
+    '<button type="button" class="aNo" style="flex:1;padding:11px;border:0;border-radius:10px;background:#eee;font-weight:700">रद्द</button></div></div>';
+  document.body.appendChild(o);const inp=o.querySelector('input');inp.focus();
+  const done=v=>{o.remove();res(v)};
+  o.querySelector('.aNo').onclick=()=>done(false);
+  const go=async()=>{o.querySelector('.aMsg').textContent='⏳ जाँच…';let ok=false;try{ok=await aPwOk(inp.value)}catch(e){ok=false}
+    if(!ok){o.querySelector('.aMsg').textContent='❌ पासवर्ड गलत है।';inp.select();return}
+    AK.open=true;clearTimeout(AK.t);AK.t=setTimeout(aLock,10*60*1000);done(true);try{render()}catch(e){}};
+  o.querySelector('.aOk').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();go()}};
+})}
+async function aKeyLoad(){ if (AK.key) return AK.key;
+  try { const s = await getDoc(doc(db, "schoolSettings", "aadhaarKey")); const k = s.exists() && (s.data() || {}).k; return k ? aKeyFrom(aUnB64(k)) : null; }
+  catch (e) { console.warn("aadhaar key:", e?.code || e); return null; } }
+async function aReauth(pw){ const u = auth.currentUser; if (!u || !u.email) return false;
+  try { await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, pw)); return true; } catch (e) { return false; } }
+let aadharSaved = {};
+const aadharDocId = (uid, s, c) => `${uid}_${safeSess(s)}_${safeCls(c)}_aadhar`;
+const digits = v => String(v ?? "").replace(/\D/g, "");
+async function loadAadhar(){
+  const u = auth.currentUser; if (!u || !cls) { aadhar = {}; return; }
+  aadhar = {};
+  try {
+    const s = await getDoc(doc(db, "teacherAadhar", aadharDocId(u.uid, schoolSession, cls)));
+    if (s.exists()) {
+      const d = s.data() || {};
+      if (String(d.class) === String(cls) && String(d.session) === String(schoolSession) && d.data && typeof d.data === "object") {
+        for (const st of students) { const v = await aDec(d.data[st.id]); if (v) aadhar[st.id] = v; }
+      }
+    }
+  } catch (e) { console.warn("aadhar load:", e); }
+  aadharSaved = { ...aadhar };
+  aadhar = { ...aadhar, ...aadharPending };
+}
+async function saveAadhar(){
+  if (busy || !profile || !cls) return;
+  const u = auth.currentUser; if (!u) return;
+  const ids = Object.keys(aadharPending);
+  if (!ids.length) return toast("Aadhar में कोई नया बदलाव नहीं है।");
+  const bad = ids.filter(id => aadharPending[id] && aadharPending[id].length !== 12);
+  if (bad.length) {
+    const n = students.find(s => s.id === bad[0])?.name || bad[0];
+    return toast("❌ Aadhar No. 12 अंक का होना चाहिए: " + n + (bad.length > 1 ? " (+" + (bad.length - 1) + " और)" : ""), "bad");
+  }
+  busy = true; render();
+  try {
+    if (!(await verifyAccess())) return;
+    const data0 = {}; ids.forEach(id => { data0[id] = aadharPending[id] || ""; });
+    const data = await aEncMap(data0);   // Cloud में encrypted
+    await setDoc(doc(db, "teacherAadhar", aadharDocId(u.uid, schoolSession, cls)), {
+      session: schoolSession, teacherUid: u.uid, teacherName: profile.name || u.email || "",
+      class: cls, kind: "aadhar", data, updatedAt: serverTimestamp()
+    }, { merge: true });
+    Object.entries(data0).forEach(([k, v]) => { if (v) aadharSaved[k] = v; else delete aadharSaved[k]; });
+    aadharPending = {}; aadhar = { ...aadharSaved };
+    toast("✅ Aadhar No. Firebase में (encrypted) save हो गए।", "ok");
+  } catch (e) { console.error(e); toast("❌ Aadhar save नहीं हुआ: " + errMsg(e), "bad"); }
+  finally { busy = false; render(); }
+}
+/* ---------- Blood Group (teacher हर बच्चे का चुनता है -> Admin के "🩸 Blood Group" में दिखता है) ----------
+   Firestore: teacherBloodGroup/{uid}_{session}_{class}_blood   data: { studentId: "A+" | "B-" | ... | "" } */
+const BLOOD_OPTS = ["A+","A-","B+","B-","AB+","AB-","O+","O-"];
+const bloodDocId = (uid, s, c) => `${uid}_${safeSess(s)}_${safeCls(c)}_blood`;
+const isBloodDirty = () => Object.keys(bloodPending).length > 0;
+async function loadBlood(){
+  const u = auth.currentUser; bloodGroup = {};
+  if (!u || !cls) return;
+  try {
+    const s = await getDoc(doc(db, "teacherBloodGroup", bloodDocId(u.uid, schoolSession, cls)));
+    if (s.exists()) {
+      const d = s.data() || {};
+      if (String(d.class) === String(cls) && String(d.session) === String(schoolSession) && d.data && typeof d.data === "object") {
+        students.forEach(st => { const v = String(d.data[st.id] || ""); if (BLOOD_OPTS.includes(v)) bloodGroup[st.id] = v; });
+      }
+    }
+  } catch (e) { console.warn("blood load:", e); }
+  bloodGroup = { ...bloodGroup, ...bloodPending };
+}
+async function saveBlood(){
+  if (busy || !profile || !cls) return;
+  const u = auth.currentUser; if (!u) return;
+  const ids = Object.keys(bloodPending);
+  if (!ids.length) return toast("Blood Group में कोई नया बदलाव नहीं है।");
+  busy = true; render();
+  try {
+    if (!(await verifyAccess())) return;
+    const data = {}; ids.forEach(id => { data[id] = bloodPending[id] || ""; });
+    await setDoc(doc(db, "teacherBloodGroup", bloodDocId(u.uid, schoolSession, cls)), {
+      session: schoolSession, teacherUid: u.uid, teacherName: profile.name || u.email || "",
+      class: cls, kind: "blood", data, updatedAt: serverTimestamp()
+    }, { merge: true });
+    bloodPending = {};
+    toast("✅ Blood Group Firebase में save हो गए।", "ok");
+  } catch (e) { console.error(e); toast("❌ Blood Group save नहीं हुआ: " + errMsg(e), "bad"); }
+  finally { busy = false; render(); }
+}
+function bloodHTML(){
+  if (!students.length) return `<div class="card"><div class="msg">इस class में students नहीं हैं। Admin से Student list sync करवाएँ।</div></div>`;
+  const done = students.filter(s => bloodGroup[s.id]).length;
+  const rows = students.map((s, i) => {
+    const v = bloodGroup[s.id] || "", dirty = Object.prototype.hasOwnProperty.call(bloodPending, s.id);
+    const opts = `<option value="">— चुनें —</option>` + BLOOD_OPTS.map(o => `<option value="${o}" ${v === o ? "selected" : ""}>${o}</option>`).join("");
+    return `<div class="row" style="grid-template-columns:26px 1fr 150px">
+      <div>${i+1}</div><div class="name"><b>${esc(s.name)}</b><small>${esc(s.roll ? "Roll " + s.roll : s.id)}</small></div>
+      <select class="blood-in" data-id="${esc(s.id)}" style="width:100%;padding:10px;border:1.5px solid ${dirty ? "var(--or)" : "var(--bd)"};border-radius:10px;font-size:16px;background:${dirty ? "var(--orl)" : "#fff"}">${opts}</select></div>`;
+  }).join("");
+  return `<div class="card"><div class="sch">🩸 Blood Group — हर बच्चे का चुनें</div>
+    <div class="msg">भरे हुए: <b>${done}</b> / ${students.length}</div>
+    <div class="list">${rows}</div>
+    ${isBloodDirty() ? `<div class="warn">⚠️ Blood Group अभी save नहीं हुआ — नीचे बटन दबाएँ।</div>` : ""}
+    <div class="actions"><button class="btn primary" data-act="saveBlood" ${busy ? "disabled" : ""}>💾 Save Blood Group</button></div></div>`;
+}
+/* ---------- Extra Details: ऊँचाई / वजन / विद्यालय से दूरी / अभिभावक की शिक्षा (teacher भरता है -> Admin के "📋 Extra Details" और Excel Export में) ----------
+   Firestore: teacherExtraInfo/{uid}_{session}_{class}_extra   data: { studentId: {height, weight, distance, parentEdu} } */
+const EX_FIELDS = [["height","ऊँचाई (cm)","decimal","जैसे 120"],["weight","वजन (kg)","decimal","जैसे 25"],["distance","विद्यालय से दूरी","text","जैसे 2 km"],["parentEdu","अभिभावक की शिक्षा","text","जैसे 10वीं"]];
+const EX_OPTS = {
+  distance: ["Less than 1 km","Between 1-3 km","Between 3-5 km","More than 5 km"],
+  parentEdu: ["Primary","Upper Primary","Secondary or Equivalent","Higher Secondary or Equivalent","More than Higher Secondary","No Schooling Experience"]
+};
+const extraDocId = (uid, s, c) => `${uid}_${safeSess(s)}_${safeCls(c)}_extra`;
+const isExtraDirty = () => Object.keys(extraPending).length > 0;
+const exClean = v => { const o = {}; EX_FIELDS.forEach(([f]) => { const z = String((v && v[f]) ?? "").trim().slice(0, 60); if (z) o[f] = z; }); return o; };
+const exFull = v => EX_FIELDS.every(([f]) => String((v || {})[f] || "").trim());
+async function loadExtra(){
+  const u = auth.currentUser; extra = {};
+  if (!u || !cls) return;
+  try {
+    const s = await getDoc(doc(db, "teacherExtraInfo", extraDocId(u.uid, schoolSession, cls)));
+    if (s.exists()) {
+      const d = s.data() || {};
+      if (String(d.class) === String(cls) && String(d.session) === String(schoolSession) && d.data && typeof d.data === "object") {
+        students.forEach(st => { const o = exClean(d.data[st.id]); if (Object.keys(o).length) extra[st.id] = o; });
+      }
+    }
+  } catch (e) { console.warn("extra load:", e); }
+  await fillFromSiblings();
+  Object.entries(extraPending).forEach(([id, v]) => { extra[id] = { ...v }; });
+}
+/* ---------- भाई-बहन: एक ही माता-पिता के बच्चे (Admin ने पिता+माता के नाम से पहचान "fam" भेजी है) ----------
+   कोई भी Teacher पहले "विद्यालय से दूरी" / "अभिभावक की शिक्षा" भरे -> familyExtra/{session}_{fam} में जाता है
+   -> बाकी भाई-बहन (किसी भी class / किसी भी Teacher) के खाली खानों में अपने-आप भर जाता है। पहले से भरी value नहीं बदलती। */
+const FAM_F = ["distance", "parentEdu"];
+const famDocId = (s, k) => `${safeSess(s)}_${k}`;
+let famAuto = {};      // "studentId|field" -> true  (जो value भाई/बहन से अपने-आप आई)
+let famShareDenied = false;
+async function fillFromSiblings(){
+  famAuto = {};
+  const fams = [...new Set(students.map(s => s.fam).filter(Boolean))];
+  if (!fams.length) return;
+  const vals = {};
+  fams.forEach(k => { vals[k] = { ...((profile?.famExtra || {})[k] || {}) }; });   // Admin Sync के समय की value (fallback)
+  await Promise.all(fams.map(async k => {
+    try {
+      const s = await getDoc(doc(db, "familyExtra", famDocId(schoolSession, k)));
+      if (s.exists()) { const x = s.data() || {}; FAM_F.forEach(f => { const z = String(x[f] || "").trim(); if (z) vals[k][f] = z; }); }
+    } catch (e) { if (e?.code === "permission-denied") famShareDenied = true; else console.warn("familyExtra:", e); }
+  }));
+  // इसी class में भाई-बहन (जैसे जुड़वाँ) की अपनी भरी value भी काम आए
+  students.forEach(st => { if (!st.fam) return; FAM_F.forEach(f => { const z = String((extra[st.id] || {})[f] || "").trim(); if (z && !vals[st.fam][f]) vals[st.fam][f] = z; }); });
+  students.forEach(st => {
+    if (!st.fam) return;
+    FAM_F.forEach(f => {
+      const v = vals[st.fam][f];
+      if (v && !String((extra[st.id] || {})[f] || "").trim()) { extra[st.id] = { ...(extra[st.id] || {}), [f]: v }; famAuto[st.id + "|" + f] = true; }
+    });
+  });
+}
+function siblingText(st){
+  if (!st.fam) return "";
+  const list = ((profile?.famSib || {})[st.fam] || []).filter(x => String(x.id) !== String(st.id));
+  return list.map(x => `${esc(x.name)} (${x.cls === "PP5" ? "PP5" : "Class " + esc(x.cls)})`).join(", ");
+}
+async function saveExtra(){
+  if (busy || !profile || !cls) return;
+  const u = auth.currentUser; if (!u) return;
+  const ids = Object.keys(extraPending);
+  if (!ids.length) return toast("Extra Details में कोई नया बदलाव नहीं है।");
+  for (const id of ids) {
+    const o = exClean(extraPending[id]);
+    for (const k of ["height", "weight"]) if (o[k] && !/^\d+(\.\d+)?$/.test(o[k])) {
+      const n = students.find(s => s.id === id)?.name || id;
+      return toast("❌ " + (k === "height" ? "ऊँचाई" : "वजन") + " सिर्फ़ अंकों में भरें: " + n, "bad");
+    }
+  }
+  busy = true; render();
+  try {
+    if (!(await verifyAccess())) return;
+    const data = {};
+    ids.forEach(id => { const o = exClean(extraPending[id]); data[id] = {}; EX_FIELDS.forEach(([f]) => { data[id][f] = o[f] || ""; }); });
+    await setDoc(doc(db, "teacherExtraInfo", extraDocId(u.uid, schoolSession, cls)), {
+      session: schoolSession, teacherUid: u.uid, teacherName: profile.name || u.email || "",
+      class: cls, kind: "extra", data, updatedAt: serverTimestamp()
+    }, { merge: true });
+    extraPending = {};
+    /* भाई-बहन के लिए परिवार की value share करें */
+    const fw = {}; let ff = 0;
+    ids.forEach(id => { const st = students.find(s => s.id === id); if (!st?.fam) return;
+      FAM_F.forEach(f => { const z = String(data[id][f] || "").trim(); if (z) (fw[st.fam] = fw[st.fam] || {})[f] = z; }); });
+    for (const [k, v] of Object.entries(fw)) {
+      try {
+        await setDoc(doc(db, "familyExtra", famDocId(schoolSession, k)), {
+          session: schoolSession, fam: k, ...v, updatedAt: serverTimestamp(), updatedBy: u.uid, updatedByName: profile.name || u.email || ""
+        }, { merge: true });
+      } catch (e) { ff++; console.warn("familyExtra save:", e); }
+    }
+    ids.forEach(id => FAM_F.forEach(f => { delete famAuto[id + "|" + f]; }));
+    toast("✅ Extra Details Firebase में save हो गईं।" + (ff ? "\n⚠️ भाई-बहन के लिए share नहीं हुई (Admin से Firestore Rules में familyExtra जुड़वाएँ)।" : (Object.keys(fw).length ? "\n👨‍👩‍👧 भाई-बहन के लिए भी अपने-आप भर गई।" : "")), ff ? "bad" : "ok");
+  } catch (e) { console.error(e); toast("❌ Extra Details save नहीं हुईं: " + errMsg(e), "bad"); }
+  finally { busy = false; render(); }
+}
+function extraHTML(){
+  if (!students.length) return `<div class="card"><div class="msg">इस class में students नहीं हैं। Admin से Student list sync करवाएँ।</div></div>`;
+  const done = students.filter(s => exFull(extra[s.id])).length;
+  const rows = students.map((s, i) => {
+    const v = extra[s.id] || {}, pend = extraPending[s.id];
+    const inputs = EX_FIELDS.map(([f, l, mode, ph]) => {
+      const isDirtyF = pend && f in pend, auto = !isDirtyF && famAuto[s.id + "|" + f];
+      const cl = `extra-in${isDirtyF ? " dirty" : ""}`, val = String(v[f] || "");
+      const autoSty = auto ? ` style="border-color:#a78bfa;background:#f5f0ff"` : "";
+      const tag = auto ? `<div style="font-size:11px;color:var(--pu);margin-top:2px;font-weight:700">🔗 भाई/बहन से अपने-आप</div>` : "";
+      if (EX_OPTS[f]) {
+        const list = EX_OPTS[f].includes(val) || !val ? EX_OPTS[f] : [val, ...EX_OPTS[f]];
+        return `<div><label>${l}</label><select class="${cl}" data-id="${esc(s.id)}" data-f="${f}"${autoSty}><option value="">चुनें</option>${list.map(o => `<option value="${esc(o)}" ${o === val ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>${tag}</div>`;
+      }
+      return `<div><label>${l}</label><input class="${cl}" data-id="${esc(s.id)}" data-f="${f}" type="text" inputmode="${mode}" maxlength="10" placeholder="${ph}" value="${esc(val)}"></div>`;
+    }).join("");
+    const sib = siblingText(s);
+    return `<div class="exrow"><div class="name"><b>${i+1}. ${esc(s.name)}</b><small>${esc(s.roll ? "Roll " + s.roll : s.id)}</small>${sib ? `<small style="display:block;color:var(--pu2)">👨‍👩‍👧 भाई/बहन: ${sib}</small>` : ""}</div><div class="exgrid">${inputs}</div></div>`;
+  }).join("");
+  return `<div class="card"><div class="sch">📋 Extra Details — ऊँचाई, वजन, दूरी, अभिभावक की शिक्षा</div>
+    <div class="msg">हर बच्चे की जानकारी भरें। पूरी भरी: <b id="extraDone">${done}</b> / ${students.length}<br>👨‍👩‍👧 एक ही माता-पिता के बच्चों में <b>विद्यालय से दूरी</b> और <b>अभिभावक की शिक्षा</b> एक बार भरते ही बाकी भाई-बहन (किसी भी class में) में अपने-आप आ जाती है।</div>
+    <div class="list">${rows}</div>
+    ${isExtraDirty() ? `<div class="warn" id="extraWarn">⚠️ Extra Details अभी save नहीं हुईं — नीचे बटन दबाएँ।</div>` : `<div id="extraWarn"></div>`}
+    <div class="actions"><button class="btn primary" data-act="saveExtra" ${busy ? "disabled" : ""}>💾 Save Extra Details</button></div></div>`;
+}
+/* ---------- Admin का Message: login होते ही दिखता है (schoolSettings/msg_all और msg_<अपनी profile id>) ---------- */
+async function loadNotice(){
+  notices = [];
+  const u = auth.currentUser; if (!u) return;
+  for (const id of ["msg_all", "msg_" + profileKey(u.email)]) {
+    try {
+      const s = await getDoc(doc(db, "schoolSettings", id));
+      if (s.exists()) { const t = String(s.data()?.text ?? "").trim(); if (t) notices.push(t.replace(/\{name\}/gi, profile?.name || "")); }
+    } catch (e) { console.warn("notice:", e?.code || e); }
+  }
+}
+function noticeHTML(){
+  if (!notices.length) return "";
+  return `<div class="ovl"><div class="box"><div style="font-size:34px">💬</div>
+    <div style="margin:10px 0 16px;font-size:17px;font-weight:700;color:var(--pu2);white-space:pre-wrap;overflow-wrap:anywhere">${notices.map(esc).join("\n\n")}</div>
+    <div class="actions"><button class="btn primary" data-act="closeNotice">ठीक है</button></div></div></div>`;
+}
+function aadharHTML(){
+  if (!students.length) return "";
+  const btn = `<div class="sch">🪪 Adhar Card No.</div><div class="actions" style="margin-top:0"><button class="btn light" data-act="aUnlock">${AK.open ? "🔒 छिपाएँ" : "🔓 पूरा देखें (पासवर्ड)"}</button></div>`;
+  const done = students.filter(s => (aadhar[s.id] || "").length === 12).length;
+  const rows = students.map((s, i) => `<div class="row" style="grid-template-columns:26px 1fr 150px">
+      <div>${i+1}</div><div class="name"><b>${esc(s.name)}</b><small>${esc(s.roll ? "Roll " + s.roll : s.id)}</small></div>
+      <input class="aadhar-in" data-id="${esc(s.id)}" type="text" inputmode="numeric" maxlength="12" placeholder="${esc(!AK.open && aadharSaved[s.id] ? aMask(aadharSaved[s.id]) : "12 अंक")}" value="${esc(AK.open || s.id in aadharPending ? (aadhar[s.id] || "") : "")}" style="width:100%;padding:10px;border:1.5px solid var(--bd);border-radius:10px;font-size:16px"></div>`).join("");
+  return `<div class="card">${btn}
+    <div class="msg">पूरा 12 अंक का Aadhar No. भरें। नंबर Cloud में encrypted रहते हैं — बिना पासवर्ड XXXX XXXX 1234 दिखता है; पूरा देखने के लिए "🔓 पूरा देखें" दबाकर अपना login पासवर्ड डालें। भरे हुए: <b id="aadharDone">${done}</b> / ${students.length}</div>
+    <div class="list">${rows}</div>
+    ${isAadharDirty() ? `<div class="warn" id="aadharWarn">⚠️ Aadhar अभी save नहीं हुआ — नीचे बटन दबाएँ।</div>` : `<div id="aadharWarn"></div>`}
+    <div class="actions"><button class="btn primary" data-act="saveAadhar" ${busy ? "disabled" : ""}>💾 Save Aadhar No.</button></div></div>`;
+}
+const isAadharDirty = () => Object.keys(aadharPending).length > 0;
+
+/* ---------- access / realtime profile ---------- */
+async function forceLogout(message){
+  if (profileUnsub) { try { profileUnsub(); } catch (_) {} profileUnsub = null; }
+  profile = null; cls = ""; students = []; attendance = {}; pending = {}; aadhar = {}; aadharPending = {}; bloodGroup = {}; bloodPending = {}; extra = {}; extraPending = {}; notices = []; loginError = message || "";
+  try { await signOut(auth); } catch (e) { console.warn(e); }
+  render();
+}
+async function verifyAccess(){
+  const u = auth.currentUser; if (!u) return false;
+  try { const snap = await getProfileSnap(u); checkProfile(snap, u); return true; }
+  catch (e) {
+    if (/बंद किया|match नहीं|नहीं मिला/.test(e?.message || "")) { await forceLogout("🔴 " + e.message); return false; }
+    return true;   // offline etc.: the Firestore write itself will report the real error
+  }
+}
+function startProfileListener(){
+  const u = auth.currentUser; if (!u) return;
+  if (profileUnsub) { try { profileUnsub(); } catch (_) {} profileUnsub = null; }
+  const onSnap = async snap => {
+    try {
+      if (!snap || !snap.exists()) return;
+      const { raw, p } = readPayload(snap); if (!p) return;
+      if (String(p.email || raw.email || "").trim().toLowerCase() !== String(u.email||"").trim().toLowerCase()) return;
+      if (p.active === false || raw.active === false) { await forceLogout("🔴 Admin ने आपका Teacher Access बंद कर दिया है।"); return; }
+      const prevCls = cls, prevSess = schoolSession;
+      const r = applyProfile(p, false);
+      if (r.sessionChanged) { attendance = {}; pending = {}; aadhar = {}; aadharPending = {}; extra = {}; extraPending = {}; render(); await loadAttendance(); render(); toast("📚 Admin ने Session बदला: " + schoolSession); return; }
+      if (r.classChanged && prevCls !== cls) { pending = {}; attendance = {}; aadhar = {}; aadharPending = {}; bloodPending = {}; bloodGroup = {}; extra = {}; extraPending = {}; render(); if (cls) await loadAttendance(); }
+      render();
+    } catch (e) { console.warn("profile listener:", e); }
+  };
+  const ref = doc(db, "teacherProfiles", profileKey(u.email));
+  profileUnsub = onSnapshot(ref, onSnap, err => {
+    if (err?.code !== "permission-denied" && err?.code !== "not-found") console.warn("profile listener:", err);
+    try {
+      const q = query(collection(db,"teacherProfiles"), where("email","==",String(u.email||"").trim().toLowerCase()), limit(1));
+      profileUnsub = onSnapshot(q, qs => { if (!qs.empty) onSnap(qs.docs[0]); }, e => console.warn("profile fallback listener:", e));
+    } catch (e) { console.warn(e); }
+  });
+}
+
+/* ---------- actions ---------- */
+function setStatus(id, val){
+  const d = selectedDate, nw = blockReason(d);
+  if (nw) return toast("❌ " + nw + " को Attendance नहीं लगाई जा सकती।", "bad");
+  if (!["P","A","H"].includes(val)) return;
+  const k = key(cls, id, d); attendance[k] = val; pending[k] = val; render();
+}
+function markAll(val){
+  const d = selectedDate, nw = blockReason(d);
+  if (nw) return toast("❌ " + nw + " को Attendance नहीं लगाई जा सकती।", "bad");
+  if (!students.length) return toast("इस class में students नहीं हैं।", "bad");
+  students.forEach(s => { const k = key(cls, s.id, d); attendance[k] = val; pending[k] = val; });
+  render();
+}
+async function saveAttendance(){
+  if (busy || !profile || !cls) return;
+  const u = auth.currentUser; if (!u) return;
+  const nw = blockReason(selectedDate);
+  if (nw) return toast("❌ " + nw + " को Attendance save नहीं हो सकती।", "bad");
+  if (!isDirty()) return toast("कोई नया बदलाव नहीं है।");
+  busy = true; render();
+  try {
+    if (!(await verifyAccess())) return;
+    const months = [...new Set(Object.keys(pending).map(k => k.split("|")[2].slice(0, 7)))];
+    for (const month of months) {
+      // send ONLY the cells this teacher changed (pending), never the whole month: a stale local copy
+      // must not overwrite an Admin correction made on other cells
+      const data = {};
+      Object.entries(pending).forEach(([k, v]) => { const z = k.split("|"); if (z[0] === cls && z[2].startsWith(month) && v) data[k] = v; });
+      // one document per teacher+session+class+month; merge keeps any older records that are already stored
+      await setDoc(doc(db, "teacherAttendance", attendanceDocId(u.uid, schoolSession, cls, month)), {
+        session: schoolSession, teacherUid: u.uid, teacherName: profile.name || u.email || "",
+        class: cls, month, data, updatedAt: serverTimestamp()
+      }, { merge: true });
+    }
+    pending = {};
+    toast("✅ Attendance Firebase में save हो गई।", "ok");
+  } catch (e) { console.error(e); toast("❌ Save नहीं हुई: " + errMsg(e), "bad"); }
+  finally { busy = false; render(); }
+}
+async function refreshAll(){
+  if ((isDirty() || isExtraDirty()) && !confirm("आपकी कुछ attendance / Extra Details अभी save नहीं हुई है।\nRefresh करने पर वह हट जाएगी। फिर भी Refresh करें?")) return;
+  pending = {}; aadharPending = {}; bloodPending = {}; extraPending = {}; busy = true; render();
+  try { await loadProfile(false); toast("🔄 Firebase से latest data आ गया।", "ok"); }
+  catch (e) { console.error(e); toast("❌ Refresh नहीं हुआ: " + (e?.message || errMsg(e)), "bad"); }
+  finally { busy = false; render(); }
+}
+async function changeClass(c){
+  if ((isDirty() || isAadharDirty() || isBloodDirty() || isExtraDirty()) && !confirm("Class बदलने पर unsaved attendance / Aadhar / Blood Group / Extra Details हट जाएगा। जारी रखें?")) { render(); return; }
+  pending = {}; aadharPending = {}; aadhar = {}; bloodPending = {}; bloodGroup = {}; extraPending = {}; extra = {}; cls = c; students = cleanStudents(profile?.studentsByClass?.[cls]); attendance = {}; render();
+  try { await loadAttendance(); } catch (e) { toast("❌ " + errMsg(e), "bad"); }
+  render();
+}
+/* ---------- birthdays: button से खुलता है; कैलेंडर में कोई भी date click करें तो उस दिन के जन्मदिन दिखते हैं ---------- */
+function isoAddDays(iso, n){ const [y,m,d] = iso.split("-").map(Number); const dt = new Date(y, m-1, d+n); return `${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())}`; }
+function birthdayHTML(){
+  if (!students.length) return "";
+  const name = s => `<b>${esc(s.name)}</b>${s.roll ? ` <small>(Roll ${esc(s.roll)})</small>` : ""}`;
+  const withDob = students.filter(s => s.mmdd).length;
+
+  /* 1) अपने-आप: आज और कल के जन्मदिन (login करते ही) */
+  let auto = "";
+  if (withDob) {
+    const t = today(), tm = isoAddDays(t, 1);
+    const todayList = students.filter(s => s.mmdd === t.slice(5));
+    const tomList = students.filter(s => s.mmdd === tm.slice(5));
+    if (todayList.length || tomList.length) {
+      const todayBox = todayList.length
+        ? `<div style="font-size:18px;font-weight:800;color:#9a3412">🎂 Happy Birthday!</div>
+           <div style="margin-top:6px">आज इन बच्चों का जन्मदिन है: ${todayList.map(name).join(", ")}</div>
+           <div style="margin-top:4px;font-size:13px">बच्चों को शुभकामनाएँ दें 🎉</div>` : "";
+      const tomBox = tomList.length
+        ? `<div style="margin-top:${todayList.length ? 10 : 0}px;font-size:13px">कल जन्मदिन: ${tomList.map(name).join(", ")}</div>` : "";
+      auto = `<div class="card"><div class="prog" style="background:#fff7ed;border:2px solid #f97316">${todayBox}${tomBox}</div></div>`;
+    }
+  }
+
+  /* 2) मैनुअल: बटन दबाएँ या कैलेंडर में कोई भी date चुनें */
+  const btn = `<div class="card"><div class="sch">🎂 Birthday — कैलेंडर में कोई भी date चुनें</div>`;
+  let manual = "";
+  if (true) {
+    if (!withDob) manual = `<div class="prog" style="font-size:13px;margin-top:10px">इस class के students की DOB Admin की तरफ़ से अभी नहीं आई है। Admin से "Synchronise Teacher Data" करवाएँ।</div>`;
+    else {
+      const d = selectedDate || today(), list = students.filter(s => s.mmdd === d.slice(5));
+      const body = list.length
+        ? `<div style="font-size:18px;font-weight:800;color:#9a3412">🎂 Happy Birthday!</div>
+           <div style="margin-top:6px">${formatDMY(d)} को जन्मदिन: ${list.map(name).join(", ")}</div>
+           <div style="margin-top:4px;font-size:13px">बच्चों को शुभकामनाएँ दें 🎉</div>`
+        : `<div style="font-size:13px">${formatDMY(d)} को इस class में किसी का जन्मदिन नहीं है।</div>`;
+      manual = `<div class="prog" style="background:#fff7ed;border:2px solid #f97316;margin-top:10px">${body}</div>`;
+    }
+  }
+  return auto + btn + manual + `</div>`;
+}
+/* ---------- view ---------- */
+/* P/A/H दबाने पर page की scroll position वही रहे (innerHTML बदलने से ऊपर न कूदे) */
+function render(){
+  const y = window.scrollY, x = window.scrollX;
+  renderView();
+  window.scrollTo(x, y);
+}
+function renderView(){
+  const app = $("app");
+  if (!auth.currentUser) {
+    app.innerHTML = `<div class="card"><div class="sch">🏫 @@SCHOOL_EN@@</div><h3 style="margin:0 0 12px;text-align:center;color:var(--pu2)">Teacher Login</h3>
+      <div class="grid"><div class="field"><label>Mobile नंबर</label><input id="email" type="text" inputmode="tel" autocomplete="username" placeholder="10 अंक का Mobile नंबर"></div>
+      <div class="field"><label>Password</label><input id="password" type="${showPw ? "text" : "password"}" autocomplete="current-password" placeholder="Password"><label style="display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:600;cursor:pointer"><input id="showPass" type="checkbox" style="width:auto;margin:0" ${showPw ? "checked" : ""}> Password दिखाएँ</label></div></div>
+      <div class="actions"><button class="btn primary" data-act="login" id="loginBtn">🔐 Login</button></div>
+      ${loginError ? `<div class="err">${esc(loginError)}</div>` : `<div class="msg">Admin ने जो Mobile नंबर और Password दिया है उसी से login करें।</div>`}</div>`;
+    return;
+  }
+  if (loading || !profile) { app.innerHTML = `<div class="card"><div class="sch">🏫 @@SCHOOL_EN@@</div><div class="msg">⏳ Teacher profile load हो रहा है…</div></div>`; return; }
+  const assigned = Array.isArray(profile.classes) ? profile.classes.map(String) : [];
+  const d = selectedDate, nw = blockReason(d), off = !!nw || busy || !cls;
+  const mark = s => attendance[key(cls, s.id, d)] || "";
+  const rows = students.map((s, i) => { const p = mark(s), dis = nw ? "disabled" : "";
+    return `<div class="row"><div>${i+1}</div><div class="name"><b>${esc(s.name)}</b><small>${esc(s.roll ? "Roll " + s.roll + " • " : "")}${esc(s.id)}</small></div>
+      <div class="status">${["P","A","H"].map(v => `<button data-act="set" data-id="${esc(s.id)}" data-v="${v}" class="${p===v ? v.toLowerCase() : ""}" aria-pressed="${p===v}" ${dis}>${v}</button>`).join("")}</div></div>`; }).join("");
+  const cnt = v => students.filter(s => mark(s) === v).length, p = cnt("P"), a = cnt("A"), h = cnt("H");
+  const tb = (k, label, dot) => `<button class="btn ${tab === k ? "primary" : "light"}" data-act="tab" data-t="${k}">${label}${dot ? " ●" : ""}</button>`;
+  const tabBar = `<div class="card"><div class="tabs">${tb("att", "Attendance", isDirty())}${tb("bday", "Birthday", false)}${tb("adh", "Adhar", isAadharDirty())}${tb("blood", "Blood Group", isBloodDirty())}${tb("extra", "Extra Details", isExtraDirty())}</div></div>`;
+  const calCard = () => `<div class="card"><div class="sch">🏫 @@SCHOOL_EN@@</div>${calendarHTML()}</div>`;
+  app.innerHTML = `
+    <div class="card"><div class="sch">🏫 @@SCHOOL_EN@@</div><div class="top">
+      <div><b>👨‍🏫 ${esc(profile.name || auth.currentUser.email)}</b><div class="muted">${esc(auth.currentUser.email)}</div></div>
+      <div class="btns"><button class="btn light" data-act="refresh" ${busy ? "disabled" : ""}>🔄 Refresh</button><button class="btn light" data-act="logout">Logout</button></div></div>
+      <div class="grid" style="margin-top:12px">
+        <div class="field"><label>Session (Admin से तय)</label><div class="ro">${esc(schoolSession)}</div></div>
+        <div class="field"><label>Class</label><select id="classSel" ${assigned.length ? "" : "disabled"}>${assigned.map(c => `<option value="${esc(c)}" ${c===cls ? "selected" : ""}>${esc(({PP3:"PP.3+",PP4:"PP.4+",PP5:"PP.5+"})[c] || c)}</option>`).join("")}</select></div>
+      </div>
+      ${assigned.length ? "" : `<div class="warn">इस Teacher को इस session में कोई class assign नहीं है। Admin से संपर्क करें।</div>`}
+      </div>
+    ${tabBar}
+    ${tab === "att" ? `<div class="card">
+      ${nw ? `<div class="holiday">${esc(nw)}<br>Attendance buttons और Save बंद हैं।</div>` : ""}
+      ${isDirty() ? `<div class="warn">⚠️ कुछ attendance अभी save नहीं हुई है — Save Attendance दबाएँ।</div>` : ""}
+      <div class="stat"><div>कुल<b>${students.length}</b></div><div>Present<b>${p}</b></div><div>Absent<b>${a}</b></div><div>Half Day<b>${h}</b></div><div>बाकी<b>${students.length - p - a - h}</b></div></div>
+      <div class="actions"><button class="btn green" data-act="all" data-v="P" ${off ? "disabled" : ""}>✓ All Present</button><button class="btn danger" data-act="all" data-v="A" ${off ? "disabled" : ""}>✕ All Absent</button><button class="btn light" data-act="all" data-v="H" ${off ? "disabled" : ""}>½ All Half Day</button></div>
+      <div class="actions"><button class="btn primary" data-act="save" ${off ? "disabled" : ""}>${busy ? "Saving..." : "💾 Save Attendance"}</button></div></div>` : ""}
+    ${tab === "bday" ? birthdayHTML() + calCard() : ""}
+    ${tab === "adh" ? aadharHTML() : ""}
+    ${tab === "blood" ? bloodHTML() : ""}
+    ${tab === "extra" ? extraHTML() : ""}
+    ${tab === "att" ? calCard() + `<div class="card"><div class="sch">🏫 @@SCHOOL_EN@@</div><div style="text-align:center;font-weight:800;color:var(--pu2);margin-bottom:8px">📅 ${formatDMY(d)} • ${esc(({PP3:"PP.3+",PP4:"PP.4+",PP5:"PP.5+"})[cls] || ("Class " + (cls || "—")))}</div><div class="list">${students.length ? `<div class="lhead"><span>#</span><span>Student</span><span><span>P</span><span>A</span><span>H</span></span></div>` : ""}${rows || "<div class='msg'>इस class में अभी students नहीं हैं। Admin से Student list sync करवाएँ।</div>"}</div></div>` : ""}
+    ${noticeHTML()}`;
+}
+
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  try {
+    switch (b.dataset.act) {
+      case "login": return await doLogin();
+      case "logout": if (isDirty() && !confirm("Unsaved attendance हट जाएगी। Logout करें?")) return; return await forceLogout("");
+      case "refresh": return await refreshAll();
+      case "save": return await saveAttendance();
+      case "all": return markAll(b.dataset.v);
+      case "set": return setStatus(b.dataset.id, b.dataset.v);
+      case "pickDay": selectedDate = b.dataset.d; calMonth = selectedDate.slice(0, 7); return render();
+      case "tab": tab = ["att", "bday", "adh", "blood", "extra"].includes(b.dataset.t) ? b.dataset.t : "att"; return render();
+      case "saveAadhar": return await saveAadhar();
+      case "aUnlock": if (AK.open) { aLock(); return; } await aUnlock(); return render();
+      case "saveBlood": return await saveBlood();
+      case "saveExtra": return await saveExtra();
+      case "closeNotice": notices = []; return render();
+      case "calNav": {
+        const ms = sessionMonths(schoolSession), i = ms.indexOf(calMonth) + Number(b.dataset.dir);
+        if (i >= 0 && i < ms.length) calMonth = ms[i];
+        return render();
+      }
+    }
+  } catch (err) { console.error(err); toast("❌ " + errMsg(err), "bad"); }
+});
+/* Aadhar टाइप करते समय page दोबारा नहीं बनता (cursor/scroll अपनी जगह रहते हैं) */
+document.addEventListener("input", e => {
+  const el = e.target; if (!el.classList || !el.classList.contains("extra-in")) return;
+  const id = el.dataset.id, f = el.dataset.f;
+  let v = el.value; if (f === "height" || f === "weight") { v = v.replace(/[^\d.]/g, ""); if (el.value !== v) el.value = v; }
+  extra[id] = { ...(extra[id] || {}), [f]: v };
+  extraPending[id] = { ...(extraPending[id] || extra[id]), [f]: v };
+  el.classList.add("dirty");
+  delete famAuto[id + "|" + f];
+  /* इसी class में भाई/बहन हो तो उसके खाली खाने में भी तुरंत भरें */
+  const me = students.find(s => s.id === id);
+  if (me?.fam && FAM_F.includes(f) && v.trim()) {
+    let ch = false;
+    students.forEach(s => {
+      if (s.id === id || s.fam !== me.fam || String((extra[s.id] || {})[f] || "").trim()) return;
+      extra[s.id] = { ...(extra[s.id] || {}), [f]: v };
+      extraPending[s.id] = { ...(extraPending[s.id] || extra[s.id]), [f]: v };
+      ch = true;
+    });
+    if (ch) { render(); return; }
+  }
+  const done = $("extraDone"); if (done) done.textContent = students.filter(s => exFull(extra[s.id])).length;
+  const w = $("extraWarn"); if (w) { w.className = "warn"; w.textContent = "⚠️ Extra Details अभी save नहीं हुईं — नीचे बटन दबाएँ।"; }
+});
+document.addEventListener("input", e => {
+  const el = e.target; if (!el.classList || !el.classList.contains("aadhar-in")) return;
+  const v = digits(el.value).slice(0, 12);
+  if (el.value !== v) el.value = v;
+  const id = el.dataset.id, orig = aadharSaved[id] || "";
+  if ((!AK.open && v === "") || v === orig) { delete aadharPending[id]; aadhar[id] = orig; if (!orig) delete aadhar[id]; }
+  else { aadhar[id] = v; aadharPending[id] = v; }
+  const done = $("aadharDone"); if (done) done.textContent = students.filter(s => (aadhar[s.id] || "").length === 12).length;
+  const w = $("aadharWarn"); if (w) { w.className = "warn"; w.textContent = "⚠️ Aadhar अभी save नहीं हुआ — नीचे बटन दबाएँ।"; }
+});
+document.addEventListener("change", e => {
+  if (e.target.id === "showPass") {
+    showPw = e.target.checked;
+    const p = $("password"); if (p) p.type = showPw ? "text" : "password";
+  }
+  else if (e.target.id === "classSel") changeClass(e.target.value);
+  else if (e.target.classList && e.target.classList.contains("blood-in")) {
+    const id = e.target.dataset.id, v = e.target.value;
+    bloodGroup[id] = v; bloodPending[id] = v;
+    render();
+  }
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  if (e.target.id === "email" || e.target.id === "password") { e.preventDefault(); doLogin(); }
+});
+async function doLogin(){
+  const email = (v => { const d = v.replace(/[\s\-+()]/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
+    return /^\d{10}$/.test(d) ? d + "@teacher.schoolerp.in" : v.toLowerCase(); })(($("email")?.value || "").trim()), password = $("password")?.value || "";
+  if (!email || !password) { loginError = "Mobile नंबर और Password भरें।"; return render(); }
+  const btn = $("loginBtn"); if (btn) btn.disabled = true;
+  loginError = "";
+  try { await signInWithEmailAndPassword(auth, email, password); }
+  catch (e) { console.warn('login failed:', e?.code || e); loginError = "❌ Login नहीं हुआ: " + errMsg(e); render(); }
+}
+
+window.addEventListener("unhandledrejection", e => { e.preventDefault(); console.error(e.reason); });
+
+onAuthStateChanged(auth, async user => {
+  if (!user) { profile = null; cls = ""; students = []; attendance = {}; pending = {}; loading = false; render(); return; }
+  loading = true; render();
+  try { await loadProfile(true); await loadNotice(); loading = false; render(); startProfileListener(); }
+  catch (e) { console.warn('login/profile check:', e?.message || e); loading = false; await forceLogout("❌ " + (e?.message || errMsg(e))); }
+});
+render();
+</script>
+</body>
+</html>

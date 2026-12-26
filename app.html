@@ -372,6 +372,11 @@ html.bvm-android body.locked #mnav{display:none}
 <script>try{if(window.AndroidAuth)document.documentElement.classList.add("bvm-android")}catch(e){}</script>
 <main id="app"></main><div id="toast"></div>
 <div id="lkbar" style="justify-content:center;margin:24px auto 16px"><button type="button" class="lkb" id="lkb1">🔒 लॉक करें</button><button type="button" class="lkb" id="lkb2">🔑 पासवर्ड बदलें</button></div>
+<script>/* BVM-STRIP90: ERP के अंदर Fees का अपना ताला और GMAIL LOGIN / CLOUD मेन्यू बनते ही नहीं (ERP का login ही ताला है, Cloud ERP की Gmail से अपने-आप, Backup व सत्र ERP से); Mobile Fees में सब पहले जैसा */
+window.BVM_IN_ERP=!!window.BVM_DATA&&!window.BVM_MOBILE;
+window.bvmShow=function(n){return !(window.BVM_IN_ERP&&/^(नया विद्यार्थी जोड़ें|नया कर्मचारी जोड़ें|Excel से डेटा आयात करें|Excel (से|में) डेटा निर्यात करें|पुराना बकाया WhatsApp|वर्तमान फीस WhatsApp|पुराना \+ वर्तमान बकाया WhatsApp)$/.test(String(n||'').trim()))};
+if(window.BVM_IN_ERP){['lkbar','cdet'].forEach(function(i){var e=document.getElementById(i);if(e)e.remove();});}
+</script>
 <!-- लाइब्रेरी: पहले libs/ फ़ोल्डर की स्थानीय प्रति (इंटरनेट के बिना भी चलेगी); न मिले या ख़राब हो तो इंटरनेट (CDN) से -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -2337,6 +2342,7 @@ async function lkLinkCloud(){const E=m=>{const e=$('#lk_e');if(e)e.textContent=m
     const d=sn.data();lk.set({salt:d.salt,alg:d.alg,hash:d.hash,ts:+d.ts||0,owner:String(x.user.email||'').toLowerCase()});lkShow('unlock');T('पासवर्ड जुड़ गया — अब अपना पासवर्ड डालें')}
   catch(e){E('जोड़ना विफल: '+(e.code||e.message))}}
 function lkInit(){
+ if(window.BVM_IN_ERP)return;   /* BVM-STRIP90: ERP का login ही ताला है */
  $('#lkb1').onclick=()=>lkShow(lk.get()?'unlock':'set');$('#lkb2').onclick=()=>lkShow(lk.get()?'change':'set');
   if(VAULT.enabled()){lkArm();return}lkShow(lk.get()?'unlock':'gate')}
 /* ===== HAPPY BIRTHDAY ===== */
@@ -2656,7 +2662,7 @@ function open_(m){
   M=m; document.body.classList.remove('has-side');
   const L=m=='f'?FEES:STAFF, title=m=='f'?'🟣 FEES MANAGEMENT':'🟠 STAFF SALARY';
   $('#app').innerHTML='<div class="f"><button class="back" onclick="home()">⬅ मुख्य डैशबोर्ड</button><h3 style="margin-top:12px" id="ptitle">'+title+'</h3><div id="p"></div></div>';
-  $('#p').innerHTML='<div class="grid">'+L.map((b,i)=>'<button class="b" onclick="navGo(\''+m+'\','+i+')">'+b[0]+' '+b[1]+'</button>').join('')+'</div>';
+  $('#p').innerHTML='<div class="grid">'+L.map((b,i)=>bvmShow(b[1])?'<button class="b" onclick="navGo(\''+m+'\','+i+')">'+b[0]+' '+b[1]+'</button>':'').join('')+'</div>';
 }
 function navGo(m,i){
   armed=''; open_(m);
@@ -2666,10 +2672,10 @@ function navGo(m,i){
 }
 (function(){
   const $i=id=>document.getElementById(id);
-  const dets=[$i('fdet'),$i('sdet'),$i('cdet')];
+  const dets=[$i('fdet'),$i('sdet'),$i('cdet')].filter(Boolean);
   const isExcel=n=>/^Excel से/.test(n);
   /* FEES ड्रॉपडाउन: Excel आयात/निर्यात यहाँ नहीं दिखेंगे (वे GMAIL/CLOUD में हैं) */
-  const feeEntries=FEES.map((b,i)=>[b,i]).filter(([b])=>!isExcel(b[1]));
+  const feeEntries=FEES.map((b,i)=>[b,i]).filter(([b])=>!isExcel(b[1])&&bvmShow(b[1]));
   /* GMAIL/CLOUD ड्रॉपडाउन: केवल क्लाउड विकल्प (Excel आयात/निर्यात पहले से Backup & Restore में हैं) */
   const cloudEntries=CL.map((b,i)=>[b,i,'c']);
   function fill(boxId,entries,mod){
@@ -2677,8 +2683,8 @@ function navGo(m,i){
   }
   fill('fdrop',feeEntries,'f');
   /* STAFF ड्रॉपडाउन: Excel आयात/निर्यात यहाँ नहीं (वे Backup & Restore में हैं) */
-  fill('sdrop',STAFF.map((b,i)=>[b,i]).filter(([b])=>!/^Excel/.test(b[1])),'s');
-  fill('cdrop',cloudEntries,'c');
+  fill('sdrop',STAFF.map((b,i)=>[b,i]).filter(([b])=>!/^Excel/.test(b[1])&&bvmShow(b[1])),'s');
+  if($i('cdrop'))fill('cdrop',cloudEntries,'c');
   function pick(e){
     const btn=e.target.closest('.tb-item'); if(!btn) return;
     dets.forEach(d=>d.open=false);
@@ -2689,13 +2695,13 @@ function navGo(m,i){
   }
   $i('fdrop').addEventListener('click',pick);
   $i('sdrop').addEventListener('click',pick);
-  $i('cdrop').addEventListener('click',pick);
+  if($i('cdrop'))$i('cdrop').addEventListener('click',pick);
   document.addEventListener('click',e=>{dets.forEach(d=>{if(d.open&&!d.contains(e.target))d.open=false;});});
   /* कोई भी ऊपर का मेनू खुला हो तो पीछे का पेज (Dashboard/तालिका) छिपा रहे — सिर्फ़ मेनू की सूची दिखे */
   const sync=()=>document.body.classList.toggle('menu-open',dets.some(d=>d.open));
   dets.forEach(d=>d.addEventListener('toggle',sync));
   /* तीनों सूचियाँ अपने-अपने बटन के बीच में खुलें (कंप्यूटर पर); मोबाइल पर FEES/STAFF पहले जैसी, CLOUD स्क्रीन के अंदर रहकर */
-  function centerDrop(det,drop,always){const d=$i(det),m=$i(drop);if(!d.open)return;m.style.left='';m.style.right='';const vw=document.documentElement.clientWidth;if(vw<=600&&!always)return;m.style.left='0';m.style.right='auto';const dr=d.getBoundingClientRect(),w=m.offsetWidth;let x=(dr.width-w)/2;const abs=dr.left+x;if(abs<4)x+=4-abs;else if(abs+w>vw-4)x-=abs+w-(vw-4);m.style.left=x+'px'}
+  function centerDrop(det,drop,always){const d=$i(det),m=$i(drop);if(!d||!m||!d.open)return;m.style.left='';m.style.right='';const vw=document.documentElement.clientWidth;if(vw<=600&&!always)return;m.style.left='0';m.style.right='auto';const dr=d.getBoundingClientRect(),w=m.offsetWidth;let x=(dr.width-w)/2;const abs=dr.left+x;if(abs<4)x+=4-abs;else if(abs+w>vw-4)x-=abs+w-(vw-4);m.style.left=x+'px'}
   const placeAll=()=>{centerDrop('fdet','fdrop',false);centerDrop('sdet','sdrop',false);centerDrop('cdet','cdrop',true)};
   dets.forEach(d=>d.addEventListener('toggle',placeAll));window.addEventListener('resize',placeAll);
 })();
